@@ -680,10 +680,10 @@ const DEALER_MASTER = {
                        "DELL":{catNo:"BK7004ZC",price:1000,delivery:false} } },
   "005720": { regNo:"213-45-00970",  ceo:"김남경",  email:"ykhymj2@naver.com",
             address:"경기도 파주시 청석로 268, 807-10호 (동패동, 미소시티)",
-            products:{ "DELL":{catNo:"BK7004ZC",price:990,delivery:true,deliveryFee:4500} } },
+            products:{ "DELL":{catNo:"BK7004ZC",price:1100,delivery:true,deliveryFee:4500} } },
   "005720N": { regNo:"213-45-00970",  ceo:"김남경",  email:"ykhymj2@naver.com",
             address:"경기도 파주시 청석로 268, 807-10호 (동패동, 미소시티)",
-            products:{ "DELL":{catNo:"BK7004ZC",price:990,delivery:false} } },
+            products:{ "DELL":{catNo:"BK7004ZC",price:1100,delivery:false} } },
   "002456": { regNo:"479-81-02334",  ceo:"설인식",  email:"ykhymj2@naver.com",
             address:"경기도 부천시 장말로166번길 23, 지층(상동)",
             products:{ "MEDIAS T":{catNo:"BK7000ZC",price:1750,delivery:false},
@@ -2991,7 +2991,7 @@ function resetDealers(){
      products:[{product:'MEDIAS',price:2100},{product:'DELL',price:1000}],
      term:'eom', fee:0, note:'발주월 말일'},
     {id:'nkbio', name:'엔케이바이오', code:'005720',
-     products:[{product:'DELL',price:990}],
+     products:[{product:'DELL',price:1100}],
      term:'eom', fee:4500, note:'발주월 말일 / 택배비 별도'},
     {id:'seojung', name:'(주)서정메디케어', code:'008382',
      products:[{product:'DELL',price:1100}],
@@ -12072,7 +12072,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 // PWA Service Worker 등록 (github.io 배포 환경에서만)
 if('serviceWorker' in navigator && location.hostname.endsWith('github.io')){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('/AMT/sw-AMT.js?v=20261020-v41')
+    navigator.serviceWorker.register('/AMT/sw-AMT.js?v=20261210-v42')
       .then(r=>console.log('[AMT SW] 등록 완료:', r.scope))
       .catch(e=>console.log('[AMT SW] 등록 스킵:', e.message));
   });
