@@ -2084,6 +2084,11 @@ async function sendStatementOnAmtOrderGroup(groupOrder, dealer, includeDeliveryF
 
 <!-- ═══════════ 설정 ═══════════ -->
 <div class="page" id="page-settings">
+  <!-- ★ 앱 버전 표시 (업데이트할 때마다 sw-AMT.js 버전과 같이 올림) -->
+  <div id="appVersionBox" style="margin:0 0 12px;padding:10px 14px;border-radius:10px;background:#eef4ff;border:1px solid #c7d7fe;color:#1e3a8a;font-size:.9rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+    <span>📱 AMT 관리자 앱 버전 <span style="font-size:1.05rem">v43</span></span>
+    <span style="font-weight:500;font-size:.78rem;color:#475569">2026-12-11 업데이트</span>
+  </div>
   <div class="card">
     <div class="setting-section">
       <h3>🔥 Firebase 연동</h3>
@@ -6572,8 +6577,21 @@ async function _doSaveDealer(){
   // 새 제품명 자동 등록
   prods.forEach(p=>{ if(!products.includes(p.product)) products.push(p.product); });
 
+  // ★ 단가 변경 안내 팝업용 (저장 로직에는 영향 없음)
+  const _priceChanges = [];
+
   if(editingDealerId){
     const d=getDealerById(editingDealerId);
+    try{
+      const _oldPrice = {};
+      (d.products||[]).forEach(op => { if(op && op.product) _oldPrice[op.product] = Number(op.price)||0; });
+      prods.forEach(np => {
+        const ov = _oldPrice[np.product];
+        if(ov !== undefined && ov !== Number(np.price)){
+          _priceChanges.push(`• ${np.product}: ${ov.toLocaleString('ko-KR')}원 → ${Number(np.price).toLocaleString('ko-KR')}원`);
+        }
+      });
+    }catch(e){ console.warn('단가 변경 감지 실패(무시)', e); }
     addAuditLog('edit','대리점',`수정: ${d.name} → ${name} (이메일: ${email})`);
     const finalCode = code || d.code || '';
     const oldEmail = d.email;
@@ -6621,6 +6639,17 @@ async function _doSaveDealer(){
       oProductEl.value = curProd;
       if(typeof oOnProduct === 'function') oOnProduct();
     }
+  }
+
+  // ★ 단가가 바뀌었으면 안내 팝업
+  if(_priceChanges.length){
+    alert(
+      '✅ 단가 변경 저장 완료\n\n' +
+      name + '\n' + _priceChanges.join('\n') + '\n\n' +
+      '📄 거래명세서 · 세금계산서 단가 자동반영\n\n' +
+      '※ 지금부터 새로 입력하는 발주에 적용됩니다.\n' +
+      '※ 이미 입력된 발주는 발주입력 화면에서 단가를 확인하세요.'
+    );
   }
 }
 
@@ -12072,7 +12101,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 // PWA Service Worker 등록 (github.io 배포 환경에서만)
 if('serviceWorker' in navigator && location.hostname.endsWith('github.io')){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('/AMT/sw-AMT.js?v=20261210-v42')
+    navigator.serviceWorker.register('/AMT/sw-AMT.js?v=20261211-v43')
       .then(r=>console.log('[AMT SW] 등록 완료:', r.scope))
       .catch(e=>console.log('[AMT SW] 등록 스킵:', e.message));
   });
