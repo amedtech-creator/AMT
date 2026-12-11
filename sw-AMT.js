@@ -1,5 +1,5 @@
 // AMT 알림 Service Worker v20261020-v41
-const CACHE = 'amt-v20261210-v42';
+const CACHE = 'amt-v20261211-v43';
 const APP_ROOT = '/AMT';
 const ASSETS = [
   APP_ROOT + '/',
